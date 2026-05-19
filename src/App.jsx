@@ -3962,16 +3962,16 @@ export default function App() {
               style={{
                 width: 36,
                 height: 36,
-                background: "linear-gradient(135deg,#2563eb,#1d4ed8)",
                 borderRadius: 10,
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                fontSize: 18,
+                overflow: "hidden",
                 flexShrink: 0,
               }}
             >
-              🚄
+              <img
+                src="/logo.png"
+                alt="logo"
+                style={{ width: "100%", height: "100%", objectFit: "contain" }}
+              />
             </div>
             {sidebarOpen && (
               <div>
