@@ -375,9 +375,22 @@ const StepCustomer = ({ data, onChange, onNext }) => {
             ...btnPrimary,
             opacity: valid ? 1 : 0.45,
             cursor: valid ? "pointer" : "not-allowed",
+            margin: 1,
           }}
         >
           التالي ← حجز التذكرة
+        </button>
+        <button
+          // onClick={onNext}
+          disabled={!valid}
+          style={{
+            ...btnPrimary,
+            opacity: valid ? 1 : 0.45,
+            cursor: valid ? "pointer" : "not-allowed",
+            margin: 1,
+          }}
+        >
+          شكاوي او مقترح
         </button>
       </div>
     </Card>
