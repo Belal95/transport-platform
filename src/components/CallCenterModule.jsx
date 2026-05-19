@@ -294,29 +294,28 @@ const StepCustomer = ({ data, onChange, onNext }) => {
       >
         {/* Full name — full width */}
         <div style={{ gridColumn: "1 / -1" }}>
-          <Field label="الاسم الكامل" required>
+          <Field label="رقم الهاتف" required>
             <input
-              value={data.name}
-              onChange={set("name")}
-              placeholder="مثال: أحمد محمد علي"
-              style={inputStyle(focused.name)}
-              {...fb("name")}
+              value={data.phone}
+              onChange={set("phone")}
+              placeholder="01XXXXXXXXX"
+              type="tel"
+              maxLength={11}
+              style={inputStyle(focused.phone)}
+              {...fb("phone")}
             />
           </Field>
         </div>
 
-        <Field label="رقم الهاتف" required>
+        <Field label="الاسم الكامل" required>
           <input
-            value={data.phone}
-            onChange={set("phone")}
-            placeholder="01XXXXXXXXX"
-            type="tel"
-            maxLength={11}
-            style={inputStyle(focused.phone)}
-            {...fb("phone")}
+            value={data.name}
+            onChange={set("name")}
+            placeholder="مثال: أحمد محمد علي"
+            style={inputStyle(focused.name)}
+            {...fb("name")}
           />
         </Field>
-
         <Field label="الرقم القومي" required>
           <input
             value={data.nationalId}
