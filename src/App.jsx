@@ -42,6 +42,9 @@ import {
   Legend,
 } from "recharts";
 
+// ─── Import components
+
+import { CallCenterModule } from "./components/CallCenterModule";
 // ═══════════════════════════════════════════════════════════════════
 // DATA LAYER — Simulated enterprise data
 // ═══════════════════════════════════════════════════════════════════
@@ -2510,11 +2513,11 @@ const FinancialModule = () => {
 
 const CustomerServiceModule = () => {
   const tabs = [
-    { id: "booking", label: "حجز مُساعَد" },
+    { id: "booking", label: "عملية الحجز" },
     { id: "support", label: "دعم المعاملات" },
     { id: "complaints", label: "الشكاوي والمقترحات" },
   ];
-  const [tab, setTab] = useState("complaints");
+  const [tab, setTab] = useState("booking");
   const [filter, setFilter] = useState("all");
 
   const complaintStats = [
@@ -2785,7 +2788,8 @@ const CustomerServiceModule = () => {
           {[
             "اسم العميل",
             "رقم الهاتف",
-            "رقم الهوية",
+            "الرقم القومي",
+
             "شركة النقل",
             "المسار",
             "التاريخ",
@@ -3861,14 +3865,15 @@ const AnalyticsModule = () => {
 const navItems = [
   { id: "dashboard", label: "لوحة القيادة", icon: "🏠" },
   { id: "companies", label: "شركات النقل", icon: "🚀" },
-  { id: "booking", label: "إدارة الحجوزات", icon: "🎫" },
+  // { id: "booking", label: "إدارة الحجوزات", icon: "🎫" },
   { id: "channels", label: "قنوات البيع", icon: "📡" },
   { id: "agents", label: "الوكلاء", icon: "🤝" },
   { id: "reports", label: "التقارير", icon: "📊" },
   { id: "financial", label: "المالية", icon: "💰" },
-  { id: "service", label: "خدمة العملاء", icon: "🎧" },
+  // { id: "service", label: "خدمة العملاء", icon: "🎧" },
   { id: "admin", label: "الإدارة", icon: "⚙️" },
   { id: "analytics", label: "التحليلات", icon: "📈" },
+  { id: "callcenter", label: "مركز الاتصال", icon: "📞" },
 ];
 
 // ═══════════════════════════════════════════════════════════════════
@@ -3897,6 +3902,7 @@ export default function App() {
     service: <CustomerServiceModule />,
     admin: <AdminModule />,
     analytics: <AnalyticsModule />,
+    callcenter: <CallCenterModule />,
   };
 
   const activeNav = navItems.find((n) => n.id === activeModule);
